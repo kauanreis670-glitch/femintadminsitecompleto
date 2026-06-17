@@ -8,6 +8,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const authRoutes = require('./routes/auth');
 const accountRoutes = require('./routes/account');
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -15,7 +16,16 @@ const PORT = process.env.PORT || 3000;
 // Fix para Vercel/proxies
 app.set('trust proxy', 1);
 
-app.use(helmet());
+// app.use(helmet({
+//   contentSecurityPolicy: {
+//     directives: {
+//       defaultSrc: ["'self'"],
+//       styleSrc: ["'self'", "'unsafe-inline'"],
+//       scriptSrc: ["'self'", "'unsafe-inline'"],
+//     }
+//   }
+// }));
+// Temporarily disabled for testing
 app.use(cors());
 app.use(xss());
 app.use(express.json({ limit: '10kb' }));
@@ -30,6 +40,7 @@ app.use('/api', limiter);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/account', accountRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(express.static(path.join(__dirname, '../frontend')));
 

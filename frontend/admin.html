@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - AAA Bank</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Painel Administrativo</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="usuarios">Usuários</button>
+                <button class="tab-btn" data-tab="emprestimos">Empréstimos</button>
+                <button class="tab-btn" data-tab="transacoes">Transações</button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="usuarios" class="tab-content active">
+                <div class="section-header">
+                <h2>Lista de Usuários</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Email</th>
+                                <th>Saldo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="emprestimos" class="tab-content">
+                <div class="section-header">
+                <h2>Empréstimos</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuário</th>
+                                <th>Valor</th>
+                                <th>Parcelas</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loansTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="transacoes" class="tab-content">
+                <div class="section-header">
+                <h2>Transações Recentes</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuário</th>
+                                <th>Tipo</th>
+                                <th>Valor</th>
+                                <th>Descrição</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para adicionar/remover saldo -->
+    <div id="balanceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Adicionar Saldo</h2>
+            <form id="balanceForm">
+                <input type="hidden" id="userIdInput">
+                <div class="form-group">
+                    <label for="amountInput">Valor (R$)</label>
+                    <input type="number" id="amountInput" step="0.01" min="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="descriptionInput">Descrição</label>
+                    <input type="text" id="descriptionInput">
+                </div>
+                <button type="submit" class="btn btn-primary">Confirmar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
